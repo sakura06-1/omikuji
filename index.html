@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>今日の運勢おみくじ</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe4f1, #e9ddff);
+      font-family: sans-serif;
+      text-align: center;
+      padding: 50px 20px;
+      color: #735579;
+    }
+
+    .card {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 5px 20px #d8b9e8;
+    }
+
+    h1 {
+      color: #d77eb5;
+    }
+
+    button {
+      background: #e9a8d0;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #cc82b3;
+    }
+
+    #result {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 25px;
+      color: #bd79c9;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>♡ 今日の運勢おみくじ ♡</h1>
+    <p>ボタンを押して今日の運勢を占ってみよう！</p>
+
+    <button onclick="drawFortune()">おみくじを引く</button>
+
+    <div id="result"></div>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function drawFortune() {
+      const fortunes = ["大吉", "中吉", "小吉", "吉", "末吉", "凶"];
+
+      const messages = [
+        "今日はきっと素敵な一日になるよ！",
+        "焦らずゆっくり進んでみよう！",
+        "小さな幸せを見つけられる日かも♡",
+        "新しいことに挑戦してみるといいかも！",
+        "自分を大切に過ごしてね！",
+        "明日はきっといい日になるよ！"
+      ];
+
+      const random = Math.floor(Math.random() * fortunes.length);
+
+      document.getElementById("result").textContent = fortunes[random];
+      document.getElementById("message").textContent = messages[random];
+    }
+  </script>
+
+</body>
+</html>
